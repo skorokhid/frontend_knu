@@ -1,0 +1,213 @@
+:root {
+  --bg: #ffffff;
+  --muted: #4b5563;
+  --brand: #0d6efd;
+  --nav: #e8eef6;
+  --header: #f0f4f8;
+  --card: #fbfdff;
+  --border: #d1d5db;
+  --page-padding: 28px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.6;
+  color: #0f172a;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Розгортання на всю ширину: контейнер займає 100% ширини вікна, контент має зручні поля */
+.container-root {
+  width: 100%;
+  max-width: none; /* повна ширина */
+  padding: var(--page-padding);
+}
+/* Ширша базова типографіка для кращої читабельності */
+h1 {
+  font-size: 1.85rem;
+  margin: 0;
+}
+h2 {
+  font-size: 1.4rem;
+  margin-top: 0;
+}
+h3 {
+  font-size: 1.15rem;
+}
+p,
+li,
+label {
+  font-size: 1rem;
+}
+/* Хедер займає повну ширину і має чітке розташування елементів */
+header {
+  background: var(--header);
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+header .top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo {
+  height: 64px;
+  width: auto;
+}
+nav {
+  background: var(--nav);
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+nav a {
+  color: var(--brand);
+  text-decoration: none;
+  margin-right: 16px;
+  font-weight: 600;
+}
+/* Головний layout: робимо двоколонний на великих екранах, один на мобільних */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+article {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+aside {
+  background: transparent;
+  padding: 8px;
+}
+footer {
+  background: #f3f4f6;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+.table-responsive {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  border: 1px solid #9ca3af;
+  padding: 12px;
+  text-align: left;
+}
+caption {
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+thead th {
+  background: #eef2ff;
+}
+tfoot td {
+  font-style: italic;
+}
+/* Forms */
+form {
+  background: var(--card);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+fieldset {
+  border: 1px solid #c7cbd1;
+  padding: 12px;
+  border-radius: 6px;
+}
+legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+label {
+  display: block;
+  margin-top: 10px;
+}
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+textarea {
+  resize: vertical;
+}
+.actions {
+  margin-top: 12px;
+}
+.small {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.center {
+  text-align: center;
+}
+
+/* Покращення відступів і читабельності на великих екранах */
+@media (min-width: 1200px) {
+  .container-root {
+    padding: 40px 64px;
+  }
+  main {
+    gap: 32px;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Адаптація для вузьких екранів */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  .logo {
+    height: 52px;
+  }
+  nav a {
+    display: inline-block;
+    margin: 6px 8px 0 0;
+  }
+  header {
+    border-radius: 0;
+  }
+}
+
+td {
+  background: #ffffff;
+}

@@ -1,0 +1,85 @@
+<!-- ======================= FILE: register.html ======================= -->
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ОнлайнКонсультант — Реєстрація</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container-root">
+      <header>
+        <div class="top">
+          <img
+            src="https://via.placeholder.com/120x40?text=Logo"
+            alt="Логотип"
+            class="logo"
+          />
+          <div>
+            <h1>Реєстрація</h1>
+          </div>
+        </div>
+        <nav>
+          <a href="index.html">Головна</a> |
+          <a href="services.html">Послуги</a> |
+          <a href="feedback.html">Зворотній зв'язок</a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <form action="#" method="post">
+            <fieldset>
+              <legend>Персональна інформація</legend>
+              <label for="reg-fullname">Прізвище та ім'я:</label>
+              <input
+                id="reg-fullname"
+                type="text"
+                name="fullname"
+                required
+                placeholder="Іванов І.І."
+              />
+
+              <label for="reg-email">E-mail:</label>
+              <input
+                id="reg-email"
+                type="email"
+                name="email"
+                required
+                placeholder="name@example.com"
+              />
+
+              <label for="reg-age">Вік:</label>
+              <input
+                id="reg-age"
+                type="number"
+                name="age"
+                required
+                min="0"
+                max="120"
+              />
+            </fieldset>
+
+            <label for="reg-pass">Пароль:</label>
+            <input id="reg-pass" type="password" name="password" required />
+
+            <label class="small"
+              ><input type="checkbox" name="consent" required /> Я даю згоду на
+              обробку персональних даних</label
+            >
+
+            <div class="actions">
+              <button type="submit">Зареєструватись</button>
+              <button type="reset">Очистити</button>
+            </div>
+          </form>
+        </article>
+      </main>
+
+      <footer>
+        <p>&copy; 2025 ОнлайнКонсультант</p>
+      </footer>
+    </div>
+  </body>
+</html>

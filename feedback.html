@@ -1,0 +1,99 @@
+<!-- ======================= FILE: feedback.html ======================= -->
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ОнлайнКонсультант — Зворотній зв'язок</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container-root">
+      <header>
+        <div class="top">
+          <img
+            src="https://vodokanal-drohobych.com.ua/wp-content/uploads/2021/03/kontakty.jpg"
+            alt="Логотип"
+            class="logo"
+          />
+          <div>
+            <h1>Зворотній зв'язок</h1>
+            <p class="small">Напишіть нам — ми відповімо</p>
+          </div>
+        </div>
+        <nav>
+          <a href="index.html">Головна</a> | <a href="services.html">Послуги</a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <form action="#" method="post" novalidate>
+            <fieldset>
+              <legend>Персональна інформація</legend>
+              <label for="fullname">Прізвище та ім'я:</label>
+              <input
+                id="fullname"
+                type="text"
+                name="fullname"
+                required
+                placeholder="Іванов І.І."
+              />
+
+              <label for="email">E-mail:</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                required
+                placeholder="name@example.com"
+              />
+
+              <label for="age">Вік:</label>
+              <input
+                id="age"
+                type="number"
+                name="age"
+                required
+                min="0"
+                max="120"
+              />
+            </fieldset>
+
+            <label for="purpose">Мета зворотнього зв'язку:</label>
+            <select id="purpose" name="purpose" required>
+              <option value="coop">Співпраця</option>
+              <option value="complaint">Скарга на якість послуги</option>
+              <option value="proposal">Пропозиція</option>
+              <option value="bug">Наявність помилки на сайті</option>
+            </select>
+
+            <label for="details">Детально (обмеження 500 символів):</label>
+            <textarea
+              id="details"
+              name="details"
+              rows="6"
+              cols="60"
+              maxlength="500"
+              placeholder="Опишіть проблему або пропозицію..."
+            ></textarea>
+
+            <label class="small"
+              ><input type="checkbox" name="consent" required /> Я даю згоду на
+              обробку персональних даних</label
+            >
+
+            <div class="actions">
+              <button type="submit">Відправити</button>
+              <button type="reset">Очистити</button>
+            </div>
+          </form>
+        </article>
+      </main>
+
+      <footer>
+        <p>&copy; 2025 ОнлайнКонсультант</p>
+      </footer>
+    </div>
+  </body>
+</html>

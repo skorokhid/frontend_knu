@@ -1,0 +1,55 @@
+<!-- ======================= FILE: login.html ======================= -->
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ОнлайнКонсультант — Вхід</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container-root">
+      <header>
+        <div class="top">
+          <img
+            src="https://via.placeholder.com/120x40?text=Logo"
+            alt="Логотип"
+            class="logo"
+          />
+          <div>
+            <h1>Вхід до особистого кабінету</h1>
+          </div>
+        </div>
+        <nav>
+          <a href="index.html">Головна</a> |
+          <a href="services.html">Послуги</a> |
+          <a href="feedback.html">Зворотній зв'язок</a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <form action="#" method="post">
+            <label for="login-email">E-mail:</label>
+            <input
+              id="login-email"
+              type="email"
+              name="email"
+              required
+              placeholder="name@example.com"
+            />
+
+            <label for="login-pass">Пароль:</label>
+            <input id="login-pass" type="password" name="password" required />
+
+            <div class="actions"><button type="submit">Увійти</button></div>
+          </form>
+        </article>
+      </main>
+
+      <footer>
+        <p>&copy; 2025 ОнлайнКонсультант</p>
+      </footer>
+    </div>
+  </body>
+</html>
