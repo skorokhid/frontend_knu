@@ -1,5 +1,7 @@
+/* --- Змінні та основна тема --- */
 :root {
   --bg: #ffffff;
+  --text-color: #0f172a;
   --muted: #4b5563;
   --brand: #0d6efd;
   --nav: #e8eef6;
@@ -12,6 +14,22 @@
   --light-green: #90ee90;
 }
 
+/* --- Нічна тема (Завдання 5) --- */
+.night-theme {
+  --bg: #2c3e50; /* Темно-синій фон */
+
+  --text-color: #ecf0f1; /* Світлий текст */
+
+  --header: #34495e; /* Темніший хедер */
+
+  --card: #3b5266;
+
+  --nav: #283a4a;
+
+  --border: #566573;
+}
+
+/* --- Глобальні стилі --- */
 * {
   box-sizing: border-box;
 }
@@ -26,84 +44,48 @@ body {
 body {
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   line-height: 1.6;
-  color: #0f172a;
+  color: var(--text-color);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.5s, color 0.5s;
 }
 
-/* Базові стилі для контейнерів */
+/* --- Структура сторінки та лейаут --- */
 .container-root {
   width: 100%;
-  max-width: 1280px; 
+  max-width: 1280px;
   margin: 0 auto;
   padding: var(--page-padding);
 }
 
-h1 {
-  font-size: 2.2rem; 
-  margin: 0;
-}
-
-h2 {
-  font-size: 1.6rem;
-  margin-top: 0;
-}
-
-h3 {
-  font-size: 1.3rem;
-}
-
-p,
-li,
-label {
-  font-size: 1.1rem;
-}
-
-/* Стилі для header */
 header {
   background: var(--header);
   padding: 24px;
   border-radius: 8px;
   margin-bottom: 24px;
+  transition: background-color 0.5s;
 }
 
 header .top {
   display: flex;
   align-items: center;
   gap: 20px;
-  position: absolute; /* Абсолютне позиціонування для блоку назви та логотипу */
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-  background: var(--header);
-  padding: 24px var(--page-padding);
 }
 
 .logo {
   height: 80px;
   width: auto;
-  float: left; /* Використання float */
 }
 
 nav {
   background: var(--nav);
   padding: 12px;
   border-radius: 6px;
-  margin-top: 100px; /* Зсув через absolute header */
-  position: relative; /* Відносне позиціонування */
+  margin-top: 20px;
+  transition: background-color 0.5s;
 }
 
-nav a {
-  color: var(--brand);
-  text-decoration: none;
-  margin-right: 20px;
-  font-weight: 600;
-  font-size: 1.1rem;
-}
-
-/* Стилі для main */
 main {
   display: grid;
   grid-template-columns: 3fr 1fr;
@@ -112,14 +94,15 @@ main {
 
 article {
   background: var(--card);
-  padding: 24px; /* Внутрішні відступи більші */
-  margin: 12px; /* Зовнішні відступи менші */
+  padding: 24px;
+  margin: 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  overflow: auto; /* Смуга прокручування */
-  max-height: 600px; 
-  position: relative; /* Ізоляція шару */
-  z-index: 1; /* Нижчий шар для article */
+  overflow: auto;
+  max-height: 600px;
+  position: relative;
+  z-index: 1;
+  transition: background-color 0.5s, border-color 0.5s;
 }
 
 aside {
@@ -136,7 +119,160 @@ footer {
   color: var(--muted);
 }
 
-/* Стилі для кнопок */
+/* --- Типографіка та селектори --- */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-color);
+}
+h1 {
+  font-size: 2.2rem;
+  margin: 0;
+}
+h2 {
+  font-size: 1.6rem;
+  margin-top: 0;
+}
+h3 {
+  font-size: 1.3rem;
+}
+p,
+li,
+label {
+  font-size: 1.1rem;
+}
+
+#about {
+  background-color: #f5f5f5;
+}
+.purpose-description {
+  color: rgb(0, 0, 0);
+}
+a[href] {
+  color: var(--brand);
+  position: relative;
+  z-index: 3;
+}
+a[href*="who.int"] {
+  font-style: italic;
+  color: hsl(240, 100%, 50%);
+}
+a:link {
+  color: var(--light-green);
+}
+
+.purpose-description::first-letter {
+  color: var(--light-violet);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-size: 1.8em;
+}
+
+/* Комбінатори */
+article p {
+  line-height: 1.8;
+}
+ol > li {
+  font-weight: bold;
+}
+
+/* --- Компоненти --- */
+
+/* Текст, що друкується (Завдання 1) */
+#typing-text {
+  color: green;
+  font-weight: 900;
+  font-size: 1.8rem;
+  text-align: center;
+  padding: 20px;
+  background: var(--header);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  min-height: 80px;
+}
+
+/* Карусель (Завдання 2) */
+.carousel-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.carousel {
+  position: relative;
+  width: 80%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.carousel-slider {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+.carousel-item {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+.carousel-item img {
+  width: 100%;
+  display: block;
+  max-height: 20vh;
+  object-fit: cover;
+}
+.carousel-prev,
+.carousel-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+}
+.carousel-prev {
+  left: 10px;
+}
+.carousel-next {
+  right: 10px;
+}
+
+/* Модальне вікно (Завдання 3) */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background-color: var(--bg);
+  padding: 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.modal-content textarea {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+/* Кнопки */
 .btn {
   display: inline-block;
   padding: 12px 16px;
@@ -145,116 +281,54 @@ footer {
   border: 1px solid var(--brand);
   background: var(--brand);
   color: #fff;
-  transition: background-color 0.3s ease, border-color 0.3s ease, font-family 0.3s ease; /* Перехід для трьох властивостей */
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    font-family 0.3s ease;
   position: relative;
-  z-index: 3; /* Вищий шар для кнопок */
+  z-index: 3;
 }
-
 .btn:hover {
   background-color: #084298;
   border-color: #084298;
   font-family: "Verdana", sans-serif;
 }
 
-/* Стилі для таблиці */
+/* Таблиця */
 .table-responsive {
-  position: relative; /* Змінено на relative для уникнення перекриття */
-  z-index: 2; /* Вищий за article, але нижчий за кнопки та посилання */
+  position: relative;
+  z-index: 2;
   display: block;
   overflow: auto;
-  max-height: 400px; 
+  max-height: 400px;
 }
-
 .table-responsive:hover {
-  transform: translate(5px, 5px); /* 2D трансформація */
+  transform: translate(5px, 5px);
   background-color: #f0f0f0;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); 
-  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
-
 table {
   width: 100%;
   border-collapse: collapse;
 }
-
 th,
 td {
-  border: 1px solid #9ca3af;
+  border: 1px solid var(--border);
   padding: 14px;
   text-align: left;
 }
-
 caption {
   font-weight: 700;
   padding-bottom: 10px;
 }
-
 thead th {
   background: #eef2ff;
 }
-
 tfoot td {
   font-style: italic;
 }
 
-/* Селектори */
-p { /* Селектор елементу */
-  color: black; /* Назва кольору */
-  position: relative;
-  z-index: 3; /* Вищий шар для тексту */
-}
-
-#about { /* Селектор id */
-  background-color: #f5f5f5; /* HEX колір */
-}
-
-.purpose-description { /* Селектор класу */
-  color: rgb(0, 0, 0); /* RGB колір */
-}
-
-a[href] { /* Селектор [атрибут] */
-  color: var(--brand);
-  position: relative;
-  z-index: 3; /* Вищий шар для посилань */
-}
-
-a[href*="who.int"] { /* Селектор [атрибут*=значення] */
-  font-style: italic;
-  color: hsl(240, 100%, 50%); /* HSL колір */
-}
-
-.purpose-description::first-letter { /* Псевдо-елемент */
-  color: var(--light-violet);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  font-size: 1.8em; /* Збільшено для ноутбуків */
-}
-
-/* Комбінатори */
-article p { /* Нащадок (пробіл) */
-  line-height: 1.8;
-}
-
-ol > li { /* Дитина (>) */
-  font-weight: bold;
-}
-
-/* Анімація для контактів */
-#contacts:hover {
-  animation: changeFont 2s forwards;
-}
-
-@keyframes changeFont {
-  0% {
-    color: inherit;
-    font-weight: normal;
-  }
-  100% {
-    color: red;
-    font-weight: bold;
-  }
-}
-
-/* Flexbox для сторінки "Зворотній зв'язок" */
+/* --- Форми та їх елементи --- */
 form {
   display: flex;
   flex-flow: column nowrap;
@@ -262,30 +336,54 @@ form {
   align-items: stretch;
   gap: 12px;
 }
-
 fieldset {
   order: 1;
   flex-grow: 1;
   flex-shrink: 0;
 }
-
 select {
   align-self: center;
 }
-
 .actions {
   display: flex;
   justify-content: space-between;
   align-content: center;
 }
 
-/* Grid для сторінки "Послуги" */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Оптимально для ноутбуків */
-  gap: 24px;
+/* Поле "Детально" та підказка (Завдання 4) */
+.textarea-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+#details:hover {
+  background-color: #f0f8ff;
+  border: 1px solid var(--brand);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: 50%;
+  left: 102%;
+  transform: translateY(-50%);
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  z-index: 1;
+  width: 250px;
+  transition: opacity 0.3s;
 }
 
+/* --- Grid-лейаути --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
 .service-item {
   border: 1px solid var(--dark-blue);
   border-top: 1px solid var(--dark-blue);
@@ -294,39 +392,46 @@ select {
   padding: 12px;
   border-radius: 5px;
 }
-
 .cost {
   font-weight: bold;
-  font-size: 1.3rem; /* Збільшено для ноутбуків */
+  font-size: 1.3rem;
   line-height: 1.5;
   font-style: italic;
+}
+main article form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* --- Анімації --- */
+#contacts:hover {
+  animation: changeFont 2s forwards;
+}
+@keyframes changeFont {
+  from {
+    color: inherit;
+    font-weight: normal;
+  }
+  to {
+    color: red;
+    font-weight: bold;
+  }
 }
 
 .service-item img:hover {
   animation: toNegative 0.5s forwards;
 }
-
 @keyframes toNegative {
-  0% {
+  from {
     filter: invert(0);
   }
-  100% {
+  to {
     filter: invert(1);
   }
 }
 
-a:link {
-  color: var(--light-green);
-}
-
-/* Grid для сторінок логіну та реєстрації */
-main article form {
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* Дві колонки для ноутбуків */
-  gap: 12px;
-}
-
-/* Медіа-запити для корекції на різних розмірах екранів ноутбуків */
+/* --- Медіа-запити для адаптивності --- */
 @media (min-width: 1400px) {
   .container-root {
     max-width: 1400px;
@@ -355,7 +460,7 @@ main article form {
   }
 }
 
-/* Фіксоване позиціонування для header на сторінці "Послуги" */
+/* --- Інші стилі --- */
 .services-header .top {
   position: fixed;
   top: 0;

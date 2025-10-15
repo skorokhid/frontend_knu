@@ -69,15 +69,21 @@
               <option value="bug">Наявність помилки на сайті</option>
             </select>
 
-            <label for="details">Детально (обмеження 500 символів):</label>
-            <textarea
-              id="details"
-              name="details"
-              rows="6"
-              cols="60"
-              maxlength="500"
-              placeholder="Опишіть проблему або пропозицію..."
-            ></textarea>
+            <div class="textarea-container">
+              <label for="details">Детально (обмеження 500 символів):</label>
+              <textarea
+                id="details"
+                name="details"
+                rows="6"
+                cols="60"
+                maxlength="500"
+                placeholder="Опишіть проблему або пропозицію..."
+              ></textarea>
+              <span id="details-tooltip" class="tooltip">
+                  Вдячні за Ваш час! Конкретизуйте мету звернення, будь ласка.
+              </span>
+            </div>
+            
             <br />
             <label for="sex">
               Стать:
@@ -104,5 +110,6 @@
         <p>&copy; 2025 ОнлайнКонсультант</p>
       </footer>
     </div>
+    <script src="scripts.js"></script>
   </body>
 </html>

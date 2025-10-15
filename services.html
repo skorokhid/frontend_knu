@@ -33,6 +33,18 @@
 
       <main>
         <article>
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-slider">
+                        <div class="carousel-item"><img src="https://images.pexels.com/photos/4101143/pexels-photo-4101143.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Індивідуальна сесія"/></div>
+                        <div class="carousel-item"><img src="https://images.pexels.com/photos/3811123/pexels-photo-3811123.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Терапія для пар"/></div>
+                        <div class="carousel-item"><img src="https://images.pexels.com/photos/5699475/pexels-photo-5699475.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Консультація з тривожності"/></div>
+                    </div>
+                    <button class="carousel-prev">&lt;</button>
+                    <button class="carousel-next">&gt;</button>
+                </div>
+            </div>
+
           <h2>Список послуг</h2>
           <ol>
             <li>Індивідуальна психологічна сесія</li>
@@ -92,5 +104,17 @@
         <p>&copy; 2025 ОнлайнКонсультант</p>
       </footer>
     </div>
+
+    <div id="service-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Уточнення потреби</h3>
+            <p>Щоб краще зрозуміти вашу потребу, опишіть, будь ласка, ваші скарги чи запит:</p>
+            <textarea rows="4" placeholder="Наприклад: 'Часто відчуваю тривогу на роботі...'"></textarea>
+            <button class="btn" style="margin-top: 10px;">Надіслати</button>
+        </div>
+    </div>
+    
+    <script src="scripts.js"></script>
   </body>
 </html>

@@ -86,7 +86,7 @@ console.log(`Мінімальний вік: ${minUser.age}, освіта: ${minU
 
 // 3. Поділ на класи
 const classes = { робочий: [], неробочий: [] };
-users.forEach(u => {
+users.forEach(u => {s
   const hour = parseInt(u.time);
   if (hour >= 9 && hour < 17) classes.робочий.push(u);
   else classes.неробочий.push(u);
@@ -98,3 +98,5 @@ console.log(`Неробочий час: ${classes.неробочий.length} к�
 // 4. Сортування за прізвищем
 users.sort((a, b) => a.lastName.localeCompare(b.lastName));
 users.forEach(u => console.log(`${u.lastName} — мета: ${u.purpose}`));
+
+  
